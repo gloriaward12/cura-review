@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cura Review — A publication of Cura Consulting Group</title>
+<meta name="description" content="How institutions actually buy, build and govern technology. Primary documents, practical decisions.">
+<meta property="og:title" content="Cura Review">
+<meta property="og:description" content="How institutions actually buy, build and govern technology.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..700&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+  :root{
+    --navy:#002E5A; --navy-2:#01417F; --gold:#FDE428;
+    --ink:#0C1A28; --body:#33485C; --muted:#6B8098;
+    --paper:#FFFFFF; --wash:#EFF3F6; --line:#D6DFE7; --line-soft:#E7EDF2;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --navy:#9CC3EA; --navy-2:#7FAEDC; --ink:#EAF1F8; --body:#AFC3D4; --muted:#7D94A9;
+      --paper:#0A1420; --wash:#111F2D; --line:#24384A; --line-soft:#1B2C3C; color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --navy:#9CC3EA; --navy-2:#7FAEDC; --ink:#EAF1F8; --body:#AFC3D4; --muted:#7D94A9;
+    --paper:#0A1420; --wash:#111F2D; --line:#24384A; --line-soft:#1B2C3C; color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--paper); color:var(--body);
+    font-family:Newsreader,Georgia,serif; font-size:19px; line-height:1.6;
+    -webkit-font-smoothing:antialiased; font-optical-sizing:auto}
+  .bleed{max-width:980px; margin:0 auto;
+    padding-left:max(20px,env(safe-area-inset-left,0px));
+    padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+  header{position:relative; isolation:isolate; background:var(--navy); color:#fff; overflow:hidden}
+  header .bg{position:absolute; inset:0; z-index:-2;
+    background-image:url('cover.webp'); background-size:cover; background-position:62% 45%}
+  header .scrim{position:absolute; inset:0; z-index:-1;
+    background:linear-gradient(180deg,rgba(0,20,40,.90) 0%,rgba(0,24,48,.76) 40%,rgba(0,22,44,.92) 100%)}
+  .hin{padding-block:52px 46px}
+  .org{font-family:Inter,sans-serif; font-size:10.5px; font-weight:600; letter-spacing:.14em;
+    text-transform:uppercase; color:#B9D3EA; margin:0 0 9px}
+  .wm{font-size:clamp(38px,10vw,62px); line-height:.98; font-weight:700; letter-spacing:-.022em; margin:0; color:#fff}
+  .wm em{font-style:normal; color:var(--gold)}
+  .tl{font-style:italic; font-size:clamp(16px,4vw,19px); color:#C8DDF0; margin:16px 0 0; max-width:40ch}
+  .rule{height:3px; width:62px; background:var(--gold); margin:26px 0 0; border-radius:2px}
+  .std{font-family:Inter,sans-serif; font-size:12.5px; line-height:1.65; color:#9DBEDC; margin:24px 0 0; max-width:54ch}
+
+  .beatbar{background:var(--gold); color:#00294F}
+  .beatbar .in{display:flex; flex-wrap:wrap; font-family:Inter,sans-serif; font-size:10px;
+    font-weight:800; letter-spacing:.13em; text-transform:uppercase; padding-block:10px}
+  .beatbar span{padding-right:13px; margin-right:13px; border-right:1px solid rgba(0,41,79,.32)}
+  .beatbar span:last-child{border-right:0; margin-right:0; padding-right:0}
+
+  main{padding-block:46px 10px}
+  h2.sec{font-family:Inter,sans-serif; font-size:10.5px; font-weight:700; letter-spacing:.17em;
+    text-transform:uppercase; color:var(--muted); margin:0 0 22px}
+
+  .issue{display:grid; grid-template-columns:minmax(0,200px) minmax(0,1fr); gap:28px;
+    border:1px solid var(--line); border-radius:7px; overflow:hidden; background:var(--paper);
+    margin-bottom:22px; text-decoration:none}
+  @media (max-width:640px){ .issue{grid-template-columns:minmax(0,1fr); gap:0} }
+  .issue .thumb{background:var(--navy) url('cover.webp') center/cover; min-height:210px}
+  @media (max-width:640px){ .issue .thumb{min-height:140px} }
+  .issue .meat{padding:24px 26px 26px 0}
+  @media (max-width:640px){ .issue .meat{padding:22px 20px 24px} }
+  .issue .no{font-family:Inter,sans-serif; font-size:10.5px; font-weight:700; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--navy-2); margin:0 0 9px}
+  .issue h3{font-size:clamp(22px,5vw,29px); line-height:1.14; letter-spacing:-.018em; font-weight:700;
+    color:var(--ink); margin:0 0 10px; text-wrap:balance}
+  .issue p.d{margin:0 0 16px; font-size:17.5px; color:var(--body)}
+  .issue ul{list-style:none; margin:0 0 18px; padding:0; font-family:Inter,sans-serif;
+    font-size:13px; color:var(--muted); line-height:1.6}
+  .issue ul li{position:relative; padding-left:14px}
+  .issue ul li::before{content:""; position:absolute; left:0; top:9px; width:5px; height:5px;
+    background:var(--gold); border:1px solid var(--navy); border-radius:1px}
+  .issue .go{font-family:Inter,sans-serif; font-size:13.5px; font-weight:700; color:var(--navy-2);
+    display:inline-flex; align-items:center; gap:7px}
+  a.issue:hover h3{color:var(--navy-2)}
+  a.issue:hover .go{gap:11px}
+
+  .soon{border:1px dashed var(--line); border-radius:7px; padding:22px 24px; color:var(--muted);
+    font-family:Inter,sans-serif; font-size:14px; line-height:1.6}
+
+  footer{background:var(--navy); color:#BCD6EC; padding-block:40px 36px; margin-top:44px}
+  footer .big{font-size:clamp(24px,6vw,36px); line-height:1.1; font-weight:700; color:#fff;
+    letter-spacing:-.02em; margin:0 0 26px; text-wrap:balance; max-width:20ch}
+  footer .links{display:flex; flex-wrap:wrap; gap:10px 26px; font-family:Inter,sans-serif;
+    font-size:14px; padding-top:22px; border-top:1px solid rgba(255,255,255,.17)}
+  footer a{color:#fff; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.35)}
+  footer a:hover{border-bottom-color:var(--gold); color:var(--gold)}
+  footer .fine{font-family:Inter,sans-serif; font-size:12px; color:#7FA6C9; margin:22px 0 0; line-height:1.6}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bg" role="presentation"></div>
+  <div class="scrim" role="presentation"></div>
+  <div class="bleed hin">
+    <p class="org">A publication of Cura Consulting Group</p>
+    <p class="wm">CURA <em>REVIEW</em></p>
+    <p class="tl">How institutions actually buy, build and govern technology.</p>
+    <div class="rule"></div>
+    <p class="std">Our editorial standard is simple: cite the filing, the audit, the work plan or the governing instrument — not the coverage of it.</p>
+  </div>
+</header>
+<div class="beatbar"><div class="bleed in"><span>Healthcare</span><span>Public Sector</span><span>Payments &amp; Financial Services</span><span>Cyber Resilience</span></div></div>
+
+<main class="bleed">
+  <h2 class="sec">Issues</h2>
+
+  <a class="issue" href="/december-2026/">
+    <div class="thumb" role="presentation"></div>
+    <div class="meat">
+      <p class="no">Issue 08 · December 2026 · 15 min read</p>
+      <h3>From oversight signal to operating decision</h3>
+      <p class="d">What federal oversight reveals about risk, reimbursement and readiness.</p>
+      <ul>
+        <li>The Federal Audit Calendar Is an Executive Early-Warning System</li>
+        <li>What Public Contracts Really Promise</li>
+        <li>Medicaid Enrollment Is a Financial-Control Issue</li>
+        <li>The Executive Checklist — three questions for the next leadership meeting</li>
+      </ul>
+      <span class="go">Read the issue →</span>
+    </div>
+  </a>
+
+  <div class="soon">Earlier issues are being moved across from the print edition. Issue 09 follows in January.</div>
+</main>
+
+<footer>
+  <div class="bleed">
+    <p class="big">Better decisions begin with better evidence.</p>
+    <div class="links">
+      <a href="https://cura-consulting.com">cura-consulting.com</a>
+      <a href="https://lighthousehealthai.com">Lighthouse Health</a>
+    </div>
+    <p class="fine">Cura Review · A publication of Cura Consulting Group · Atlanta, Georgia</p>
+  </div>
+</footer>
+
+</body>
+</html>
