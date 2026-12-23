@@ -1,0 +1,631 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Cura Review — January 2027</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..700&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+  :root{
+    --navy:#002E5A; --navy-2:#01417F; --gold:#FDE428;
+    --ink:#0C1A28; --body:#33485C; --muted:#6B8098;
+    --paper:#FFFFFF; --wash:#EFF3F6; --line:#D6DFE7; --line-soft:#E7EDF2;
+    --maxw:694px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --navy:#9CC3EA; --navy-2:#7FAEDC; --gold:#FDE428;
+      --ink:#EAF1F8; --body:#AFC3D4; --muted:#7D94A9;
+      --paper:#0A1420; --wash:#111F2D; --line:#24384A; --line-soft:#1B2C3C;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --navy:#9CC3EA; --navy-2:#7FAEDC; --gold:#FDE428;
+    --ink:#EAF1F8; --body:#AFC3D4; --muted:#7D94A9;
+    --paper:#0A1420; --wash:#111F2D; --line:#24384A; --line-soft:#1B2C3C;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--paper); color:var(--body);
+    font-family:Newsreader,Georgia,"Times New Roman",serif;
+    font-size:19px; line-height:1.62; -webkit-font-smoothing:antialiased;
+    font-optical-sizing:auto;
+  }
+  .wrap{max-width:var(--maxw); margin:0 auto;
+    padding-left:max(20px,env(safe-area-inset-left,0px));
+    padding-right:max(20px,env(safe-area-inset-right,0px));}
+  .bleed{max-width:980px; margin:0 auto;
+    padding-left:max(20px,env(safe-area-inset-left,0px));
+    padding-right:max(20px,env(safe-area-inset-right,0px));}
+
+  /* ---------- sticky bar + progress ---------- */
+  #bar{
+    position:sticky; top:env(safe-area-inset-top,0px); z-index:40;
+    background:color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter:saturate(150%) blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px);
+    background:var(--paper); z-index:41}
+  #bar .in{display:flex; align-items:center; justify-content:space-between; gap:14px;
+    height:50px; font-family:Inter,sans-serif;}
+  #bar .mk{font-size:12px; font-weight:800; letter-spacing:.15em; text-transform:uppercase; color:var(--navy); white-space:nowrap}
+  #bar .iss{font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); white-space:nowrap}
+  #prog{position:absolute; left:0; bottom:-1px; height:2px; width:0; background:var(--gold)}
+
+  /* ---------- masthead ---------- */
+  header.cover{position:relative; isolation:isolate; background:var(--navy); color:#fff; overflow:hidden}
+  header.cover .bg{position:absolute; inset:0; z-index:-2;
+    background-image:url('cover.webp'); background-size:cover; background-position:62% 48%}
+  header.cover .scrim{position:absolute; inset:0; z-index:-1;
+    background:
+      linear-gradient(180deg, rgba(0,20,40,.90) 0%, rgba(0,24,48,.72) 34%, rgba(0,22,44,.88) 100%),
+      linear-gradient(95deg, rgba(0,18,36,.93) 0%, rgba(0,18,36,.62) 58%, rgba(0,18,36,.40) 100%)}
+  @media (max-width:760px){
+    header.cover .scrim{background:linear-gradient(180deg, rgba(0,20,40,.93) 0%, rgba(0,22,44,.84) 45%, rgba(0,20,40,.93) 100%)}
+    header.cover .bg{background-position:58% 42%}
+  }
+  .coverin{display:grid; grid-template-columns:minmax(0,1.52fr) minmax(0,1fr); gap:34px 44px;
+    padding-block:34px 36px; align-items:start}
+  @media (max-width:760px){ .coverin{grid-template-columns:minmax(0,1fr); gap:28px; padding-block:26px 30px} }
+  .plate{display:inline-block; background:rgba(3,18,35,.52); border:1px solid rgba(255,255,255,.15);
+    border-radius:9px; padding:15px 19px 16px; backdrop-filter:blur(7px); margin:0 0 30px}
+  .plate .org{font-family:Inter,sans-serif; font-size:10.5px; font-weight:600; letter-spacing:.11em;
+    text-transform:uppercase; color:#B9D3EA; margin:0 0 5px}
+  .plate .wm{font-size:clamp(31px,8vw,46px); line-height:.98; font-weight:700; letter-spacing:-.02em;
+    color:#fff; margin:0}
+  .plate .wm em{font-style:normal; color:var(--gold)}
+  .plate .tl{font-family:Newsreader,serif; font-style:italic; font-size:13.5px; color:#C3D9EE;
+    margin:8px 0 0; line-height:1.4}
+  .issline{font-family:Inter,sans-serif; font-size:11px; font-weight:700; letter-spacing:.17em;
+    text-transform:uppercase; color:var(--gold); margin:0 0 16px}
+  header.cover h1{font-size:clamp(36px,9vw,62px); line-height:1.03; letter-spacing:-.026em;
+    font-weight:700; margin:0; color:#fff; text-wrap:balance}
+  header.cover h1 em{font-style:normal; color:var(--gold); display:block}
+  header.cover .rule{height:3px; width:62px; background:var(--gold); margin:24px 0 20px; border-radius:2px}
+  header.cover .sub{font-family:Newsreader,serif; font-style:italic;
+    font-size:clamp(17px,4vw,20px); color:#CFE2F3; margin:0; max-width:31ch; line-height:1.45}
+  header.cover .meta{font-family:Inter,sans-serif; font-size:12px; line-height:1.7; color:#9DBEDC;
+    margin:22px 0 0; max-width:46ch}
+  header.cover .meta b{color:#fff; font-weight:600}
+  header.cover .meta .dot{color:#5F89AE; padding:0 7px}
+
+  .teasers{display:flex; flex-direction:column; gap:0; margin:0; padding:0; list-style:none}
+  @media (min-width:761px){ .teasers{padding-top:6px} }
+  .teasers li{border-top:1px solid rgba(253,228,40,.45)}
+  .teasers li:first-child{border-top:0}
+  @media (max-width:760px){ .teasers li:first-child{border-top:1px solid rgba(253,228,40,.45)} }
+  .teasers a{display:block; padding:13px 0; text-decoration:none}
+  .teasers .th{font-family:Inter,sans-serif; font-size:12.5px; font-weight:800; letter-spacing:.07em;
+    text-transform:uppercase; color:#fff; margin:0 0 4px; line-height:1.25}
+  .teasers .td{font-family:Newsreader,serif; font-size:14.5px; color:#B6CFE6; margin:0; line-height:1.38}
+  .teasers a:hover .th{color:var(--gold)}
+
+  .beatbar{background:var(--gold); color:#00294F; position:relative; z-index:1}
+  .beatbar .in{display:flex; flex-wrap:wrap; gap:4px 0; font-family:Inter,sans-serif; font-size:10px;
+    font-weight:800; letter-spacing:.13em; text-transform:uppercase; padding-block:10px}
+  .beatbar span{padding-right:13px; margin-right:13px; border-right:1px solid rgba(0,41,79,.32)}
+  .beatbar span:last-child{border-right:0; margin-right:0; padding-right:0}
+
+  /* ---------- contents ---------- */
+  nav.toc{background:var(--wash); border-bottom:1px solid var(--line); padding-block:30px 32px}
+  nav.toc h2{font-family:Inter,sans-serif; font-size:10.5px; font-weight:700; letter-spacing:.17em;
+    text-transform:uppercase; color:var(--muted); margin:0 0 16px}
+  nav.toc ol{list-style:none; margin:0; padding:0; counter-reset:t}
+  nav.toc li{counter-increment:t; border-top:1px solid var(--line)}
+  nav.toc li:first-child{border-top:0}
+  nav.toc a{display:grid; grid-template-columns:34px minmax(0,1fr); gap:13px; align-items:baseline;
+    padding:13px 0; text-decoration:none; color:var(--ink)}
+  nav.toc a:hover .t{color:var(--navy-2); text-decoration:underline; text-underline-offset:3px}
+  nav.toc a::before{content:counter(t,decimal-leading-zero); font-family:Inter,sans-serif;
+    font-size:11.5px; font-weight:700; color:var(--navy-2); letter-spacing:.04em}
+  nav.toc .t{font-size:18px; font-weight:600; line-height:1.3; display:block}
+  nav.toc .k{font-family:Inter,sans-serif; font-size:10px; font-weight:700; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--muted); display:block; margin-top:4px}
+
+  /* ---------- sections ---------- */
+  section{padding-block:46px}
+  section + section{border-top:1px solid var(--line-soft)}
+  .eyebrow{font-family:Inter,sans-serif; font-size:10.5px; font-weight:700; letter-spacing:.15em;
+    text-transform:uppercase; color:var(--navy-2); margin:0 0 14px}
+  h2.art{font-size:clamp(29px,6.6vw,40px); line-height:1.13; letter-spacing:-.018em; font-weight:700;
+    color:var(--ink); margin:0 0 16px; text-wrap:balance}
+  h3{font-size:22px; line-height:1.3; font-weight:650; color:var(--ink); margin:38px 0 12px; letter-spacing:-.01em}
+  h4{font-family:Inter,sans-serif; font-size:13px; font-weight:700; letter-spacing:.02em;
+    color:var(--ink); margin:28px 0 8px}
+  .standfirst{font-size:20.5px; line-height:1.5; color:var(--ink); margin:0 0 30px; font-weight:400}
+  p{margin:0 0 19px}
+  p:last-child{margin-bottom:0}
+  a{color:var(--navy-2)}
+
+  .pull{
+    margin:30px 0; padding:4px 0 4px 20px; border-left:3px solid var(--gold);
+    font-size:21px; line-height:1.42; color:var(--ink); font-weight:500; font-style:italic;
+  }
+  .pull p{margin:0}
+
+  ul.q{list-style:none; margin:0 0 19px; padding:0}
+  ul.q li{position:relative; padding-left:19px; margin-bottom:9px}
+  ul.q li::before{content:""; position:absolute; left:0; top:12px; width:7px; height:7px;
+    background:var(--gold); border:1px solid var(--navy); border-radius:1px}
+  ul.q li:last-child{margin-bottom:0}
+
+  .note{background:var(--wash); border-radius:5px; padding:18px 20px; margin:26px 0;
+    font-size:17.5px; line-height:1.5}
+  .note p{margin:0}
+
+  /* ---------- figures ---------- */
+  figure{margin:34px 0; }
+  .fig{border:1px solid var(--line); border-radius:6px; overflow:hidden; background:var(--paper)}
+  .fig-h{background:var(--navy); color:#fff; padding:15px 18px}
+  .fig-h .l{font-family:Inter,sans-serif; font-size:9.5px; font-weight:800; letter-spacing:.17em;
+    text-transform:uppercase; color:var(--gold); margin:0 0 5px}
+  .fig-h .t{font-family:Inter,sans-serif; font-size:16px; font-weight:700; margin:0; letter-spacing:-.01em}
+  .fig-h .s{font-family:Inter,sans-serif; font-size:12.5px; color:#AFCDE8; margin:4px 0 0}
+  .steps{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--line)}
+  .steps.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (max-width:620px){ .steps,.steps.four{grid-template-columns:minmax(0,1fr)} }
+  .step{background:var(--paper); padding:17px 17px 19px; min-width:0}
+  .step .n{font-family:Inter,sans-serif; font-size:10.5px; font-weight:800; letter-spacing:.1em;
+    color:var(--navy-2); margin:0 0 7px}
+  .step .st{font-family:Inter,sans-serif; font-size:13.5px; font-weight:700; color:var(--ink);
+    margin:0 0 7px; line-height:1.25; letter-spacing:.01em; text-transform:uppercase}
+  .step .sd{font-family:Inter,sans-serif; font-size:13px; line-height:1.5; color:var(--body); margin:0}
+  .step .sd em{font-style:normal; color:var(--muted); display:block; margin-top:7px; font-size:12px}
+  .fig-f{background:var(--wash); border-top:1px solid var(--line); padding:13px 18px;
+    font-family:Inter,sans-serif; font-size:12.5px; color:var(--ink)}
+  .fig-f b{color:var(--navy-2)}
+  figcaption{font-family:Inter,sans-serif; font-size:11.5px; line-height:1.5; color:var(--muted);
+    margin-top:11px; padding-left:2px}
+
+  /* ---------- sources + next step ---------- */
+  .srcs{margin-top:36px; padding-top:22px; border-top:1px solid var(--line)}
+  .srcs h4{font-family:Inter,sans-serif; font-size:10.5px; font-weight:700; letter-spacing:.15em;
+    text-transform:uppercase; color:var(--muted); margin:0 0 13px}
+  .srcs ol{margin:0; padding-left:19px; font-family:Inter,sans-serif; font-size:13.5px; line-height:1.55}
+  .srcs li{margin-bottom:10px}
+  .srcs li:last-child{margin-bottom:0}
+  .srcs a{word-break:break-word}
+  .next{margin-top:24px; background:var(--navy); color:#fff; border-radius:6px; padding:18px 20px}
+  .next .l{font-family:Inter,sans-serif; font-size:9.5px; font-weight:800; letter-spacing:.17em;
+    text-transform:uppercase; color:var(--gold); margin:0 0 7px}
+  .next p{margin:0; font-size:17px; line-height:1.48; color:#DCEAF6}
+
+  /* ---------- founder / firm ---------- */
+  .lede-card{background:var(--wash); border-left:3px solid var(--gold); padding:22px 24px; border-radius:0 5px 5px 0}
+  .sig{font-family:Inter,sans-serif; font-size:13px; line-height:1.5; color:var(--ink); margin-top:22px}
+  .sig b{display:block; font-size:15px; font-weight:700; font-family:Newsreader,serif}
+  .sig span{color:var(--muted)}
+
+  .checklist{counter-reset:c; list-style:none; margin:0; padding:0}
+  .checklist li{counter-increment:c; position:relative; padding-left:44px; margin-bottom:26px}
+  .checklist li:last-child{margin-bottom:0}
+  .checklist li::before{content:counter(c); position:absolute; left:0; top:1px; width:29px; height:29px;
+    background:var(--navy); color:#fff; border-radius:5px; display:grid; place-items:center;
+    font-family:Inter,sans-serif; font-size:13px; font-weight:700}
+  .checklist h4{margin:0 0 7px; font-size:17px; font-family:Newsreader,serif; font-weight:650; color:var(--ink)}
+  .checklist p{margin:0; font-size:17.5px}
+
+  .test{border:1px solid var(--line); border-radius:6px; margin-top:28px; overflow:hidden}
+  .test div{display:grid; grid-template-columns:minmax(0,96px) minmax(0,1fr); gap:14px;
+    padding:12px 17px; border-bottom:1px solid var(--line-soft); font-family:Inter,sans-serif; font-size:14px}
+  .test div:last-child{border-bottom:0}
+  .test dt{font-weight:700; color:var(--navy-2); font-size:11px; letter-spacing:.11em; text-transform:uppercase; padding-top:3px}
+  .test dd{margin:0; color:var(--body)}
+
+  .caps{display:grid; grid-template-columns:repeat(auto-fit,minmax(248px,1fr)); gap:1px; background:var(--line);
+    border:1px solid var(--line); border-radius:6px; overflow:hidden; margin:26px 0}
+  .caps>div{background:var(--paper); padding:17px 18px; min-width:0}
+  .caps h4{margin:0 0 7px; font-family:Inter,sans-serif; font-size:12px; font-weight:700;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--navy-2)}
+  .caps p{margin:0; font-size:16px; line-height:1.5}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--navy); color:#BCD6EC; padding-block:46px 40px; margin-top:0}
+  footer .big{font-family:Newsreader,serif; font-size:clamp(28px,7vw,44px); line-height:1.08;
+    font-weight:700; color:#fff; letter-spacing:-.022em; margin:0 0 18px; text-wrap:balance}
+  footer .t{font-size:18px; color:#9FC2E0; margin:0 0 32px; max-width:36ch}
+  footer .links{display:flex; flex-wrap:wrap; gap:10px 28px; font-family:Inter,sans-serif;
+    font-size:14px; padding-top:24px; border-top:1px solid rgba(255,255,255,.17)}
+  footer a{color:#fff; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.35); padding-bottom:1px}
+  footer a:hover{border-bottom-color:var(--gold); color:var(--gold)}
+  footer .fine{font-family:Inter,sans-serif; font-size:12px; color:#7FA6C9; margin:26px 0 0; line-height:1.6}
+
+  .totop{font-family:Inter,sans-serif; font-size:12.5px; margin-top:30px}
+  .totop a{color:var(--navy-2); text-decoration:none; border-bottom:1px solid var(--line)}
+
+  @media print{
+    #bar{display:none} section{page-break-inside:auto}
+    body{font-size:11pt; background:#fff}
+    header.cover,footer,.next,.fig-h{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  }
+</style>
+
+<div id="bar">
+  <div class="wrap in">
+    <span class="mk">Cura Review</span>
+    <span class="iss">Issue 09 · Jan 2027</span>
+  </div>
+  <div id="prog"></div>
+</div>
+
+<header class="cover">
+  <div class="bg" role="presentation"></div>
+  <div class="scrim" role="presentation"></div>
+  <div class="bleed coverin">
+    <div>
+      <div class="plate">
+        <p class="org">Cura Consulting Group</p>
+        <p class="wm">CURA <em>REVIEW</em></p>
+        <p class="tl">How institutions actually buy, build and govern technology.</p>
+      </div>
+      <p class="issline">Issue 09 · January 2027 · National Executive Research</p>
+      <h1>What takes effect <em>without a vote</em></h1>
+      <div class="rule"></div>
+      <p class="sub">Three obligations that bind this month, none of which a legislature passed this year.</p>
+      <p class="meta"><b>14 min read</b><span class="dot">·</span>Two field notes, a brief, an executive checklist and every primary source.</p>
+    </div>
+    <ul class="teasers">
+      <li><a href="#session"><p class="th">The Session Starts From Zero</p><p class="td">Seven bills, none passed, no carryover.</p></a></li>
+      <li><a href="#medicaid"><p class="th">January 1 Is the State's Deadline</p><p class="td">It is not the health center's.</p></a></li>
+      <li><a href="#cyber"><p class="th">Attestation Becomes Evidence</p><p class="td">From having controls to proving authorization.</p></a></li>
+      <li><a href="#checklist"><p class="th">Cura Perspective</p><p class="td">Turning rules that arrive on their own into operating decisions.</p></a></li>
+    </ul>
+  </div>
+</header>
+<div class="beatbar"><div class="bleed in"><span>Healthcare</span><span>Public Sector</span><span>Payments &amp; Financial Services</span><span>Cyber Resilience</span></div></div>
+
+<nav class="toc">
+  <div class="wrap">
+    <h2>Inside this issue</h2>
+    <ol>
+      <li><a href="#founder"><span><span class="t">From the Founder</span><span class="k">Gloria Ward</span></span></a></li>
+      <li><a href="#session"><span><span class="t">The Session Starts From Zero</span><span class="k">Public Sector · Field Note</span></span></a></li>
+      <li><a href="#medicaid"><span><span class="t">January 1 Is the State's Deadline, Not Yours</span><span class="k">Healthcare · Field Note</span></span></a></li>
+      <li><a href="#cyber"><span><span class="t">Attestation Becomes Evidence</span><span class="k">Cyber Resilience · Brief</span></span></a></li>
+      <li><a href="#checklist"><span><span class="t">Three Questions for the Next Leadership Meeting</span><span class="k">The Executive Checklist</span></span></a></li>
+      <li><a href="#firm"><span><span class="t">About Cura Consulting Group</span><span class="k">The Firm</span></span></a></li>
+    </ol>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<section id="founder">
+  <p class="eyebrow">From the Founder</p>
+  <h2 class="art">Most of what binds an institution in January was decided somewhere else.</h2>
+  <div class="lede-card">
+    <p>A legislature adjourns without acting. A federal rule reaches its compliance date. A county keeps approving. None of these is a headline, and all three change what an organization is accountable for on the first working day of the year.</p>
+  </div>
+  <p style="margin-top:26px">December's issue asked where an obligation becomes binding. This issue narrows that to a harder case: obligations that take effect without anyone casting a vote for them this year.</p>
+  <p>Georgia's General Assembly filed seven bills to regulate data centers in 2026 and passed none of them. The rule governing Medicaid work requirements was finalised by an agency, not enacted by Congress, and its compliance date arrives on January 1 regardless of whether any provider is ready. Federal contracting cybersecurity is moving from what an organization asserts to what it can evidence, by rule and by phase-in schedule.</p>
+  <p>In each case the operative instrument is not the one that got the attention. That is the pattern worth naming, because it determines where a leadership team should be looking in the first quarter.</p>
+  <div class="sig"><b>Gloria Ward</b><span>Founder &amp; Executive Advisor, Cura Consulting Group</span></div>
+  <div class="note" style="margin-top:30px">
+    <p><b>Our editorial standard is simple:</b> cite the filing, the audit, the work plan or the governing instrument — not the coverage of it.</p>
+  </div>
+</section>
+
+<section id="session">
+  <p class="eyebrow">Public Sector · Field Note · Research Edition 2027</p>
+  <h2 class="art">The Session Starts From Zero</h2>
+  <p class="standfirst">Georgia legislators filed seven bills in 2026 to regulate data centers. None passed. Because 2026 closed a two-year term, none of them carries into the session that convenes on January 11 — and almost none was actually voted down.</p>
+
+  <figure>
+    <div class="fig">
+      <div class="fig-h">
+        <p class="l">Figure 01</p>
+        <p class="t">How a bill ends without being defeated</p>
+        <p class="s">Georgia's biennium rule, applied to the 2026 data center bills.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <p class="n">01</p>
+          <p class="st">Filed</p>
+          <p class="sd">Seven bills, both chambers, 2026 session<em>Tax exemption, moratorium, cost allocation, disclosure</em></p>
+        </div>
+        <div class="step">
+          <p class="n">02</p>
+          <p class="st">Stalled</p>
+          <p class="sd">Held in committee at Sine Die, April 2, 2026<em>Not reported out; mostly no floor vote taken</em></p>
+        </div>
+        <div class="step">
+          <p class="n">03</p>
+          <p class="st">Extinguished</p>
+          <p class="sd">Second year of the biennium closes<em>No carryover; refiling starts the process over</em></p>
+        </div>
+      </div>
+      <div class="fig-f"><b>Document test:</b> Sine Die April 2, 2026 · 2027 session convenes January 11</div>
+    </div>
+    <figcaption>Figure 01 / In Georgia, a bill introduced in the first year of a two-year term survives into the second without refiling. A bill still alive at the end of the second year does not survive at all.</figcaption>
+  </figure>
+
+  <p>Georgia legislates in two-year terms. A bill introduced in the first year carries into the second without being refiled. A bill still pending when the second year adjourns is finished — not carried, not calendared, not pending. The Judicial Council of Georgia states the rule plainly in its summary of the 2026 session: that session was the second year of the two-year biennium, so any legislation that did not pass will not be eligible for passage in 2027.</p>
+
+  <p>That rule matters this January because of how much was filed and how little moved.</p>
+
+  <h3>What was filed, and what happened to it</h3>
+  <p>The 2026 session saw an unusual concentration of data center legislation. Senate Bill 408, sponsored by Senator Nan Orrock, would have accelerated the sunset of the co-location and hyperscale data center sales tax incentive from 2032 to 2027. Senate Bill 410 would have eliminated the sales tax exemption for new data centers. House Bill 1063, by Chairman Brad Thomas, was aimed at preventing residential and retail electricity customers from bearing data center construction and demand costs. House Bill 1012 proposed a statewide moratorium on new data center construction through March 1, 2027. Senate Bill 421 would have required local governments to disclose data centers' water and electricity usage.</p>
+
+  <div class="pull"><p>None of it passed. The Metro Atlanta Chamber's own Sine Die report records SB 408 with two words: did not pass.</p></div>
+
+  <p>SB 410 failed to make it out of committee. HB 1063 failed to clear Senate committee. By the close of the session, the General Assembly had passed a $38.5 billion budget and taken no action to rein in data centers. A review of the session's tax outcomes put it precisely: while much attention was given to the taxation of data centers and their use of energy, no such legislation received final passage.</p>
+
+  <h3>Expired is not the same as rejected</h3>
+  <p>This is the distinction an executive reading the record should hold onto. Scarcely any of these bills received an adverse floor vote. They were not defeated by a chamber on the merits. They ran out of calendar in committee, and then the term ended underneath them.</p>
+
+  <p>The practical consequences are different in each direction. A bill defeated on the floor carries a recorded position that a sponsor must work against next time. A bill that expired carries no position at all — which means the policy question is genuinely open, and also that none of the drafting, hearing and negotiation invested in it transfers automatically to the new session. Every one of those five bills has to be introduced again from the beginning.</p>
+
+  <p>For any organization that supported, opposed or planned around a 2026 bill, the operating implication is immediate: there is nothing to track until something is refiled. A government affairs calendar built on last year's bill numbers is tracking documents that no longer exist.</p>
+
+  <h3>What did not stop</h3>
+  <p>The absence of a statewide framework is itself a decision, and it devolves the question to counties one at a time. Public Service Commissioner Alicia Johnson has described the position directly: Georgia has given data centers tax breaks to come to the state, and what it has not done is put in place any statewide framework that regulates or puts guardrails on them. She has circulated a model ordinance to counties — Effingham received one in July containing more than a dozen provisions covering water stewardship, community benefits, land use and decommissioning.</p>
+
+  <p>Effingham County shows what the interval looks like in practice. While the legislature did not act, the county adopted Ordinance 2026-352 on August 4, adding data centers to the uses allowed on industrial land. Three residents sued in September, alleging the ordinance was adopted without the two public hearings the county's own zoning ordinance and state law require. On November 3 the county adopted a further ordinance, 2026-488. On November 6 three residents filed a damages complaint in Effingham County State Court against the developer, the industrial development authority, six commissioners and the county manager. On November 17 the Board of Commissioners approved the preliminary site plan for the six-building campus. On December 3 the same three residents filed again, asking a court to invalidate 2026-488 on the grounds that the county did not properly notice it.</p>
+
+  <p>Commissioners are reported to be planning a vote on conditional-use rules in December and a data center moratorium vote in January — after the zoning that permits the use, and after the site plan approval.</p>
+
+  <div class="pull"><p>The sequence is the finding. Conditions get written after the leverage has gone, because before the announcement nobody has standing and after the groundbreaking nobody has time.</p></div>
+
+  <h3>What should change in the operating review</h3>
+  <p>Three things are worth putting in front of a board or an executive team in January.</p>
+  <p><b>Reset the legislative tracker.</b> Any Georgia matter being monitored by 2026 bill number is monitoring a document that no longer exists. Replace bill numbers with the underlying policy question and the sponsor, and watch for refiling after January 11.</p>
+  <p><b>Read the county, not the state.</b> For siting, utilities, water and local tax questions, the governing instrument is a county ordinance and the permit conditions attached to it — not a state statute, which does not exist here. That is where the obligation lives and where it can be tested.</p>
+  <p><b>Treat procedure as substance.</b> Every Effingham complaint on the record turns on notice and hearing, not on water, power or noise. A condition written into an instrument that was not adopted correctly may not survive the instrument. Where an organization is relying on a local approval, the adoption record is part of the diligence.</p>
+
+  <div class="srcs">
+    <h4>Primary sources</h4>
+    <ol>
+      <li><a href="https://georgiacourts.gov/enacted-legislation/">Summary of the 2026 Legislative Session</a> — Judicial Council of Georgia. Convened January 12, 2026; adjourned Sine Die April 2, 2026; second year of the biennium, so legislation that did not pass is not eligible in 2027.</li>
+      <li><a href="https://www.legis.ga.gov/">Georgia General Assembly</a> — bill text, status and sponsor record for all legislation introduced in the 2026 session.</li>
+      <li><a href="https://metroatlantachamber.com/2026-sine-die-report/">2026 Sine Die Report</a> — Metro Atlanta Chamber, April 3, 2026. SB 408 (Orrock), accelerating the data center incentive sunset from 2032 to 2027: did not pass.</li>
+      <li><a href="https://poweringgeorgia.org/news-updates/sine-do-or-die-the-final-stretch-of-the-2026-georgia-legislative-session">The Final Stretch of the 2026 Georgia Legislative Session</a> — HB 1063 failed in Senate committee; SB 410 failed to clear committee; no data center regulation passed.</li>
+      <li><a href="https://www.effinghamherald.net/data-centers/georgia-data-center-regulations-sought-as-openai-project-advances-project-camellia-effingham-county/">Georgia Data Center Regulations Sought as OpenAI Project Advances</a> — Effingham Herald. PSC Commissioner Alicia Johnson on the absent statewide framework and the model ordinance provided to Effingham officials in July.</li>
+      <li><a href="https://www.thegeorgiavirtue.com/local-government-south-georgia/new-complaint-asks-court-to-invalidate-effingham-countys-zoning-ordinance-adopted-last-month/">New Complaint Asks Court to Invalidate Effingham County's Zoning Ordinance</a> — The Georgia Virtue, December 3, 2026. Complaint seeking to invalidate Ordinance 2026-488, adopted November 3, for defective notice.</li>
+      <li><a href="https://www.wtoc.com/2026/11/09/effingham-county-residents-sue-openai-county-officials-over-project-camellia-data-center/">Residents file damages lawsuit over Project Camellia</a> — WTOC, November 2026. Complaint alleging Ordinance 2026-352 was adopted August 4 without the two public hearings required.</li>
+    </ol>
+    <p class="fine">Allegations described here are drawn from filed complaints. No court has ruled on them. Nothing in this note is legal advice.</p>
+  </div>
+  <p class="totop"><a href="#bar">↑ Back to contents</a></p>
+</section>
+
+<section id="medicaid">
+  <p class="eyebrow">Healthcare · Field Note · Research Edition 2027</p>
+  <h2 class="art">January 1 Is the State's Deadline, Not Yours</h2>
+  <p class="standfirst">The Medicaid work requirement binds states on January 1. Health centers do not get a deadline — they get the consequence, arriving one denied claim at a time, starting with patients who never learned they had lost coverage.</p>
+
+  <figure>
+    <div class="fig">
+      <div class="fig-h">
+        <p class="l">Figure 02</p>
+        <p class="t">Where the obligation lands</p>
+        <p class="s">One rule, three different positions.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <p class="n">01</p>
+          <p class="st">The rule binds</p>
+          <p class="sd">CMS-2454-IFC, effective July 31, 2026<em>An interim final rule, not a statute passed this year</em></p>
+        </div>
+        <div class="step">
+          <p class="n">02</p>
+          <p class="st">The state must act</p>
+          <p class="sd">Full implementation due January 1, 2027<em>Verify 80 hours a month for expansion adults 19–64</em></p>
+        </div>
+        <div class="step">
+          <p class="n">03</p>
+          <p class="st">The provider absorbs</p>
+          <p class="sd">No compliance date, no grace period<em>Coverage loss appears as a denial at the front desk</em></p>
+        </div>
+      </div>
+      <div class="fig-f"><b>Document test:</b> CMS-2454-IFC · 80 hours per month · ~5.6M health center patients exposed</div>
+    </div>
+    <figcaption>Figure 02 / The compliance date applies to state Medicaid agencies. Providers carry the operational consequence without a date of their own.</figcaption>
+  </figure>
+
+  <p>The Medicaid community engagement requirement reaches full effect this month. Adults aged 19 to 64 in the Medicaid expansion population must document at least 80 hours a month of work, job training, education or community service to retain coverage. The governing instrument is CMS-2454-IFC, an interim final rule issued in 2026 and effective July 31 of that year, implementing the 2025 reconciliation law. States must apply the rule by January 1, 2027.</p>
+
+  <p>Roughly 5.6 million community health center patients sit inside the exposed population.</p>
+
+  <h3>Why the date is misleading</h3>
+  <p>January 1 is a compliance deadline for state Medicaid agencies. It is not a deadline for a health center, and that asymmetry is the operating problem. A state that implements on schedule will begin disenrolling patients who did not report, or whose reporting did not reach the right system in the right format. The health center learns about it when a claim is denied, or when a patient arrives for a scheduled visit and is no longer covered.</p>
+
+  <div class="pull"><p>There is no date by which a provider must be ready, which is precisely why readiness tends not to get scheduled.</p></div>
+
+  <p>Several states moved ahead of the federal date, which means the operational pattern is already observable rather than hypothetical. Georgia is a particular case: the state already applies a work requirement to its partial expansion population, so Georgia health centers have been operating a version of this verification burden before the national rule arrived.</p>
+
+  <h3>The mechanism worth understanding</h3>
+  <p>The rule does not simply ask enrollees to prove their hours. Before requesting documentation from an individual, states are expected to check compliance against data they already hold — state agency records, payroll data and existing Medicaid information. That ex parte step is the difference between a manageable renewal and a mass coverage event.</p>
+
+  <p>It is also where the exposure concentrates. An enrollee who is working, but whose employer's payroll data does not reach the state system cleanly, is indistinguishable at the state's end from an enrollee who is not working. The resulting disenrollment is a data integration failure wearing the costume of an eligibility determination. The patient does not know that. The front desk finds out at check-in.</p>
+
+  <h3>The second thing happening at the same time</h3>
+  <p>The Community Health Center Fund authorization — the mandatory funding stream that carries the large majority of federal Section 330 grant support — ran through December 31, 2026. Section 330 grants are the backstop that allows health centers to serve uninsured patients at all.</p>
+
+  <p>The timing is the point. A coverage mechanism that converts insured patients into uninsured patients reaches full effect in the same month that the funding stream covering uninsured patients reaches the end of its authorization. Those two facts are independent in origin and compounding in effect, and a finance team modelling one without the other will understate the exposure.</p>
+
+  <h3>What leadership should require</h3>
+  <p><b>A named owner for coverage verification, this quarter.</b> Not a policy. A person, a weekly report, and a number: how many active patients are in the expansion population, and how many have had a coverage change in the last 30 days.</p>
+  <p><b>A reconciliation between the schedule and eligibility.</b> If the first time anyone checks coverage is at check-in, the organization is absorbing the loss after delivering the care. Verification belongs ahead of the visit, not at the desk.</p>
+  <p><b>An uninsured-volume scenario that includes the grant position.</b> Model the coverage conversion and the Section 330 authorization together, because they land together.</p>
+
+  <div class="srcs">
+    <h4>Primary sources</h4>
+    <ol>
+      <li><a href="https://www.federalregister.gov/">Federal Register</a> — CMS-2454-IFC, the interim final rule establishing Medicaid community engagement requirements; 80 hours per month for expansion adults aged 19–64; state implementation due January 1, 2027.</li>
+      <li><a href="https://www.cms.gov/">Centers for Medicare &amp; Medicaid Services</a> — implementation guidance and state timelines issued through 2026.</li>
+      <li><a href="https://www.hrsa.gov/">Health Resources and Services Administration</a> — Section 330 Health Center Program authority and the Community Health Center Fund authorization period.</li>
+      <li><a href="https://blog.altruis.com/how-medicaid-work-requirements-will-change-fqhc-eligibility-verification-in-2027">How Medicaid Work Requirements Will Change FQHC Eligibility Verification in 2027</a> — on the ex parte check against data states already hold, and how state coverage losses become provider denials.</li>
+      <li><a href="https://vmghealth.com/insights/blog/medicaid-work-requirements-a-readiness-guide-for-health-center-leaders/">Medicaid Work Requirements: A Readiness Guide for Health Center Leaders</a> — state timelines running ahead of the federal date; Georgia's existing partial expansion work requirement.</li>
+    </ol>
+    <p class="fine">Figures are as published on the dates shown. State implementation dates vary and several precede the federal deadline; confirm your own state's position before planning against it.</p>
+  </div>
+  <p class="totop"><a href="#bar">↑ Back to contents</a></p>
+</section>
+
+<section id="cyber">
+  <p class="eyebrow">Cyber Resilience · Brief · Research Edition 2027</p>
+  <h2 class="art">Attestation Becomes Evidence</h2>
+  <p class="standfirst">Three federal movements are converting the cybersecurity question from what an organization asserts about its controls into what it can prove about who was allowed to do something.</p>
+
+  <figure>
+    <div class="fig">
+      <div class="fig-h">
+        <p class="l">Figure 03</p>
+        <p class="t">The proof ladder</p>
+        <p class="s">What a contracting authority accepts, by phase.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <p class="n">01</p>
+          <p class="st">Assert</p>
+          <p class="sd">Self-attestation of controls<em>A statement by the organization about itself</em></p>
+        </div>
+        <div class="step">
+          <p class="n">02</p>
+          <p class="st">Assess</p>
+          <p class="sd">Third-party assessment, posted status<em>Verification by someone other than the seller</em></p>
+        </div>
+        <div class="step">
+          <p class="n">03</p>
+          <p class="st">Evidence</p>
+          <p class="sd">Incident reported on a clock<em>A record produced under time pressure, after the fact</em></p>
+        </div>
+      </div>
+      <div class="fig-f"><b>Document test:</b> 32 CFR Part 170 · NIST SP 800-171 · 72-hour reporting</div>
+    </div>
+    <figcaption>Figure 03 / Each rung is harder to satisfy retroactively than the one before it. Evidence cannot be assembled after the question is asked.</figcaption>
+  </figure>
+
+  <p>The Cybersecurity Maturity Model Certification program moved contractors away from a self-attestation model toward a tiered, assessed one. Its phase-in began on November 9, 2025 and runs over three years. The mechanism is procedural rather than technical: a contracting officer will not make an award, exercise an option or extend a period of performance where the offeror lacks a current passing assessment at the required level and an affirmation of continuous compliance posted in the Supplier Performance Risk System.</p>
+
+  <p>Two further movements extend the same logic past defense contracting.</p>
+
+  <p>In June 2026 the Office of Federal Procurement Policy and the FAR Council jointly issued proposed rules that would create a uniform process for identifying the controlled unclassified information a contractor must safeguard under a given contract, incorporate the controls in NIST Special Publication 800-171 Revision 3, and introduce incident reporting requirements similar to those already in the defense supplement. Separately, the final rule under the Cyber Incident Reporting for Critical Infrastructure Act is expected in early 2027. As proposed, covered entities would report a covered cyber incident within 72 hours of reasonably believing one occurred, and a ransom payment within 24 hours.</p>
+
+  <div class="pull"><p>A control you have is a policy question. A record of who was permitted to act, produced within 72 hours, is an operating question — and most organizations cannot answer it at that speed.</p></div>
+
+  <h3>The operational blind spot</h3>
+  <p>Organizations preparing for these regimes tend to prepare the control inventory, because that is what the framework document lists. The harder requirement is downstream of the inventory: on the day of an incident, can the organization state who held which permission, when it was granted, by whom, and whether it was still appropriate?</p>
+
+  <p>That question is not answered by a control framework. It is answered by access records, approval trails and a joiners–movers–leavers process that actually executed. An organization with excellent written controls and no reliable record of authorization will satisfy an assessment and fail an incident.</p>
+
+  <h3>Use this operating test</h3>
+  <p>Pick one system that matters — the finance system, the clinical record, the grants platform — and ask for a list of everyone with elevated access, when each was granted it, who approved it, and when it was last reviewed. Set a 72-hour clock on the request.</p>
+  <p>If the list arrives inside the window and the approvals are named and dated, the organization is in a defensible position. If it takes a week, or arrives without approvers, that gap is the finding — and it is considerably cheaper to discover it in a January management meeting than in a reporting window.</p>
+
+  <div class="srcs">
+    <h4>Primary sources</h4>
+    <ol>
+      <li><a href="https://www.federalregister.gov/documents/2023/12/26/2023-27280/cybersecurity-maturity-model-certification-cmmc-program">Cybersecurity Maturity Model Certification (CMMC) Program</a> — 32 CFR Part 170, the program rule. Contains no cyber incident reporting requirement of its own.</li>
+      <li><a href="https://www.federalregister.gov/documents/2025/09/10/2025-17359/defense-federal-acquisition-regulation-supplement-assessing-contractor-implementation-of">DFARS: Assessing Contractor Implementation of Cybersecurity Requirements</a> — DFARS Case 2019-D041 final rule; assessment and affirmation requirements, and the role of third-party assessors.</li>
+      <li><a href="https://www.mcdermottlaw.com/insights/2027-privacy-and-data-security-horizon-scan/">2027 privacy and data security horizon scan</a> — CIRCIA final incident-reporting rule expected early 2027; 72 hours for covered incidents, 24 hours for ransom payments.</li>
+      <li><a href="https://www.lexology.com/library/detail.aspx?g=9287589b-2902-4222-a3c7-073486e76789">FAR CUI proposed rules, June 2026</a> — uniform CUI identification, NIST SP 800-171 Rev. 3 controls, and DFARS-style incident reporting proposed for civilian contracts.</li>
+    </ol>
+    <p class="fine">Proposed rules are not final rules. Dates and thresholds described as proposed may change before adoption; confirm the current text before building a control around it.</p>
+  </div>
+  <p class="totop"><a href="#bar">↑ Back to contents</a></p>
+</section>
+
+<section id="checklist">
+  <p class="eyebrow">The Executive Checklist</p>
+  <h2 class="art">Three questions for the next leadership meeting</h2>
+  <p class="standfirst">Each piece in this issue describes an obligation that arrived without a vote behind it. The discipline is the same in all three: find the instrument, find the date, and find out who carries the consequence.</p>
+  <p>None of this requires a new programme. It requires knowing which of the organization's obligations began somewhere other than a decision it made.</p>
+
+  <ol class="checklist" style="margin-top:32px">
+    <li>
+      <h4>Which of our obligations started by rule rather than by vote?</h4>
+      <p>Separate what a legislature enacted from what an agency finalised, and both from what a local body adopted. The three carry different amendment paths, different notice requirements and different ways of being challenged. A tracker organised by bill number will miss two of the three.</p>
+    </li>
+    <li>
+      <h4>Where does someone else's deadline land on us?</h4>
+      <p>Identify every compliance date in the next two quarters that binds a payer, a state agency, a county or a prime contractor rather than this organization. For each, name the operational point where the consequence arrives here — the denied claim, the withheld approval, the unexercised option — and who owns it.</p>
+    </li>
+    <li>
+      <h4>Can we evidence authorization, not just policy?</h4>
+      <p>For one material system, ask who holds elevated access, when it was granted, who approved it and when it was last reviewed. Put a 72-hour clock on the answer. The time it takes is the measurement.</p>
+    </li>
+  </ol>
+  <p class="totop" style="margin-top:34px"><a href="#bar">↑ Back to contents</a></p>
+</section>
+
+<section id="firm">
+  <p class="eyebrow">The Firm</p>
+  <h2 class="art">Cura Consulting Group</h2>
+  <p class="standfirst">Practical strategy. Disciplined execution. Clearer institutional decisions.</p>
+  <p>Cura Consulting Group is a healthcare strategy and advisory firm helping Community Health Centers, public health agencies, behavioral health organizations and community-based providers modernize operations, strengthen revenue and improve the systems behind care delivery.</p>
+  <p>We work where leadership priorities meet the reality of implementation: health information technology, revenue cycle, 340B, payer and credentialing workflows, clinic expansion and AI-enabled operational improvement. Our work begins with understanding what is happening, which risks matter and what can realistically change.</p>
+
+  <figure>
+    <div class="fig">
+      <div class="fig-h">
+        <p class="l">Our approach</p>
+        <p class="t">The Cura Advisory Method</p>
+      </div>
+      <div class="steps four">
+        <div class="step"><p class="n">01</p><p class="st">See</p><p class="sd">Map the processes, source systems, financial dependencies and operating evidence.</p></div>
+        <div class="step"><p class="n">02</p><p class="st">Decide</p><p class="sd">Prioritize the issues that matter to executive decisions, revenue and continuity of service.</p></div>
+        <div class="step"><p class="n">03</p><p class="st">Implement</p><p class="sd">Build accountable work plans with owners, milestones and measurable outcomes.</p></div>
+        <div class="step"><p class="n">04</p><p class="st">Monitor</p><p class="sd">Create the visibility required to detect exceptions before they become surprises.</p></div>
+      </div>
+    </div>
+  </figure>
+
+  <h3>Core advisory capabilities</h3>
+  <ul class="q">
+    <li>Health information technology modernization and workflow alignment</li>
+    <li>Revenue cycle strategy, revenue leakage and payer/credentialing readiness</li>
+    <li>340B optimization, governance and compliance readiness</li>
+    <li>Clinic launch, practice expansion and partnership strategy</li>
+    <li>AI-enabled workflow assessment, adoption and operational intelligence</li>
+  </ul>
+
+  <h3>Who we serve</h3>
+  <p>Our primary consulting focus includes FQHCs and Community Health Centers; FQHC look-alikes and emerging clinics; behavioral health and substance use programs; HIV/STI and sexual health programs; public health departments; and healthcare-adjacent nonprofits. Cura Review separately studies public-sector, payments and cyber-resilience decisions where public documentation reveals how institutional obligations are made and governed.</p>
+
+  <div class="caps">
+    <div>
+      <h4>Lighthouse Health</h4>
+      <p>An emerging Cura product focused on helping healthcare leaders use existing operational and revenue data to identify denial trends, payer risks, credentialing gaps, provider performance issues and other financial or workflow exceptions. It is intended to support executive visibility — not replace grant management, billing operations or professional compliance review.</p>
+    </div>
+    <div>
+      <h4>Gloria Ward, Founder</h4>
+      <p>A healthcare strategist, entrepreneur and executive advisor with more than 20 years of experience across healthcare, legal and financial services. Her work centers on helping leaders translate strategic intent into operational execution by aligning priorities, workflows, technology, revenue performance and organizational capacity — grounded in the realities of resource-constrained organizations.</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <p>Cura helps institutions make the decision. Lighthouse is being developed to help them keep seeing the signals afterward.</p>
+  </div>
+  <p class="totop"><a href="#bar">↑ Back to contents</a></p>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Better decisions begin with better evidence.</p>
+    <p class="t">How institutions actually buy, build and govern technology.</p>
+    <div class="links">
+      <a href="https://cura-consulting.com">cura-consulting.com</a>
+      <a href="https://cura-consulting.com/insights/">Cura Review archive</a>
+      <a href="https://lighthousehealthai.com">Lighthouse Health</a>
+    </div>
+    <p class="fine">Cura Review · Issue 09 · January 2027 · A publication of Cura Consulting Group.<br>
+    Editorial standard: cite the filing, the audit, the work plan or the governing instrument — not the coverage of it.</p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var p = document.getElementById('prog');
+    function upd(){
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+      p.style.width = Math.min(100, Math.max(0, pct)) + '%';
+    }
+    document.addEventListener('scroll', upd, {passive:true});
+    window.addEventListener('resize', upd);
+    upd();
+  })();
+</script>

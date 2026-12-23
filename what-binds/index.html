@@ -1,0 +1,384 @@
+<meta charset="utf-8">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>What Binds — Cura Review</title>
+<meta name="description" content="A continuing series on the distance between a promise and an obligation — what makes an institutional commitment enforceable, and what leaves it as an intention.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..700&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+  :root{
+    --navy:#002E5A; --navy-2:#01417F; --gold:#FDE428;
+    --ink:#0C1A28; --body:#33485C; --muted:#6B8098;
+    --paper:#FFFFFF; --wash:#EFF3F6; --line:#D6DFE7; --line-soft:#E7EDF2;
+    --maxw:694px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --navy:#9CC3EA; --navy-2:#7FAEDC; --gold:#FDE428;
+      --ink:#EAF1F8; --body:#AFC3D4; --muted:#7D94A9;
+      --paper:#0A1420; --wash:#111F2D; --line:#24384A; --line-soft:#1B2C3C;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --navy:#9CC3EA; --navy-2:#7FAEDC; --gold:#FDE428;
+    --ink:#EAF1F8; --body:#AFC3D4; --muted:#7D94A9;
+    --paper:#0A1420; --wash:#111F2D; --line:#24384A; --line-soft:#1B2C3C;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--paper); color:var(--body);
+    font-family:Newsreader,Georgia,"Times New Roman",serif;
+    font-size:19px; line-height:1.62; -webkit-font-smoothing:antialiased;
+    font-optical-sizing:auto;
+  }
+  .wrap{max-width:var(--maxw); margin:0 auto;
+    padding-left:max(20px,env(safe-area-inset-left,0px));
+    padding-right:max(20px,env(safe-area-inset-right,0px));}
+  .bleed{max-width:980px; margin:0 auto;
+    padding-left:max(20px,env(safe-area-inset-left,0px));
+    padding-right:max(20px,env(safe-area-inset-right,0px));}
+
+  /* ---------- sticky bar + progress ---------- */
+  #bar{
+    position:sticky; top:env(safe-area-inset-top,0px); z-index:40;
+    background:color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter:saturate(150%) blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px);
+    background:var(--paper); z-index:41}
+  #bar .in{display:flex; align-items:center; justify-content:space-between; gap:14px;
+    height:50px; font-family:Inter,sans-serif;}
+  #bar .mk{font-size:12px; font-weight:800; letter-spacing:.15em; text-transform:uppercase; color:var(--navy); white-space:nowrap}
+  #bar .iss{font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); white-space:nowrap}
+  #prog{position:absolute; left:0; bottom:-1px; height:2px; width:0; background:var(--gold)}
+
+  /* ---------- masthead ---------- */
+  header.cover{position:relative; isolation:isolate; background:var(--navy); color:#fff; overflow:hidden}
+  header.cover .bg{position:absolute; inset:0; z-index:-2;
+    background-image:url('cover.webp'); background-size:cover; background-position:62% 48%}
+  header.cover .scrim{position:absolute; inset:0; z-index:-1;
+    background:
+      linear-gradient(180deg, rgba(0,20,40,.90) 0%, rgba(0,24,48,.72) 34%, rgba(0,22,44,.88) 100%),
+      linear-gradient(95deg, rgba(0,18,36,.93) 0%, rgba(0,18,36,.62) 58%, rgba(0,18,36,.40) 100%)}
+  @media (max-width:760px){
+    header.cover .scrim{background:linear-gradient(180deg, rgba(0,20,40,.93) 0%, rgba(0,22,44,.84) 45%, rgba(0,20,40,.93) 100%)}
+    header.cover .bg{background-position:58% 42%}
+  }
+  .coverin{display:grid; grid-template-columns:minmax(0,1.52fr) minmax(0,1fr); gap:34px 44px;
+    padding-block:34px 36px; align-items:start}
+  @media (max-width:760px){ .coverin{grid-template-columns:minmax(0,1fr); gap:28px; padding-block:26px 30px} }
+  .plate{display:inline-block; background:rgba(3,18,35,.52); border:1px solid rgba(255,255,255,.15);
+    border-radius:9px; padding:15px 19px 16px; backdrop-filter:blur(7px); margin:0 0 30px}
+  .plate .org{font-family:Inter,sans-serif; font-size:10.5px; font-weight:600; letter-spacing:.11em;
+    text-transform:uppercase; color:#B9D3EA; margin:0 0 5px}
+  .plate .wm{font-size:clamp(31px,8vw,46px); line-height:.98; font-weight:700; letter-spacing:-.02em;
+    color:#fff; margin:0}
+  .plate .wm em{font-style:normal; color:var(--gold)}
+  .plate .tl{font-family:Newsreader,serif; font-style:italic; font-size:13.5px; color:#C3D9EE;
+    margin:8px 0 0; line-height:1.4}
+  .issline{font-family:Inter,sans-serif; font-size:11px; font-weight:700; letter-spacing:.17em;
+    text-transform:uppercase; color:var(--gold); margin:0 0 16px}
+  header.cover h1{font-size:clamp(36px,9vw,62px); line-height:1.03; letter-spacing:-.026em;
+    font-weight:700; margin:0; color:#fff; text-wrap:balance}
+  header.cover h1 em{font-style:normal; color:var(--gold); display:block}
+  header.cover .rule{height:3px; width:62px; background:var(--gold); margin:24px 0 20px; border-radius:2px}
+  header.cover .sub{font-family:Newsreader,serif; font-style:italic;
+    font-size:clamp(17px,4vw,20px); color:#CFE2F3; margin:0; max-width:31ch; line-height:1.45}
+  header.cover .meta{font-family:Inter,sans-serif; font-size:12px; line-height:1.7; color:#9DBEDC;
+    margin:22px 0 0; max-width:46ch}
+  header.cover .meta b{color:#fff; font-weight:600}
+  header.cover .meta .dot{color:#5F89AE; padding:0 7px}
+
+  .teasers{display:flex; flex-direction:column; gap:0; margin:0; padding:0; list-style:none}
+  @media (min-width:761px){ .teasers{padding-top:6px} }
+  .teasers li{border-top:1px solid rgba(253,228,40,.45)}
+  .teasers li:first-child{border-top:0}
+  @media (max-width:760px){ .teasers li:first-child{border-top:1px solid rgba(253,228,40,.45)} }
+  .teasers a{display:block; padding:13px 0; text-decoration:none}
+  .teasers .th{font-family:Inter,sans-serif; font-size:12.5px; font-weight:800; letter-spacing:.07em;
+    text-transform:uppercase; color:#fff; margin:0 0 4px; line-height:1.25}
+  .teasers .td{font-family:Newsreader,serif; font-size:14.5px; color:#B6CFE6; margin:0; line-height:1.38}
+  .teasers a:hover .th{color:var(--gold)}
+
+  .beatbar{background:var(--gold); color:#00294F; position:relative; z-index:1}
+  .beatbar .in{display:flex; flex-wrap:wrap; gap:4px 0; font-family:Inter,sans-serif; font-size:10px;
+    font-weight:800; letter-spacing:.13em; text-transform:uppercase; padding-block:10px}
+  .beatbar span{padding-right:13px; margin-right:13px; border-right:1px solid rgba(0,41,79,.32)}
+  .beatbar span:last-child{border-right:0; margin-right:0; padding-right:0}
+
+  /* ---------- contents ---------- */
+  nav.toc{background:var(--wash); border-bottom:1px solid var(--line); padding-block:30px 32px}
+  nav.toc h2{font-family:Inter,sans-serif; font-size:10.5px; font-weight:700; letter-spacing:.17em;
+    text-transform:uppercase; color:var(--muted); margin:0 0 16px}
+  nav.toc ol{list-style:none; margin:0; padding:0; counter-reset:t}
+  nav.toc li{counter-increment:t; border-top:1px solid var(--line)}
+  nav.toc li:first-child{border-top:0}
+  nav.toc a{display:grid; grid-template-columns:34px minmax(0,1fr); gap:13px; align-items:baseline;
+    padding:13px 0; text-decoration:none; color:var(--ink)}
+  nav.toc a:hover .t{color:var(--navy-2); text-decoration:underline; text-underline-offset:3px}
+  nav.toc a::before{content:counter(t,decimal-leading-zero); font-family:Inter,sans-serif;
+    font-size:11.5px; font-weight:700; color:var(--navy-2); letter-spacing:.04em}
+  nav.toc .t{font-size:18px; font-weight:600; line-height:1.3; display:block}
+  nav.toc .k{font-family:Inter,sans-serif; font-size:10px; font-weight:700; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--muted); display:block; margin-top:4px}
+
+  /* ---------- sections ---------- */
+  section{padding-block:46px}
+  section + section{border-top:1px solid var(--line-soft)}
+  .eyebrow{font-family:Inter,sans-serif; font-size:10.5px; font-weight:700; letter-spacing:.15em;
+    text-transform:uppercase; color:var(--navy-2); margin:0 0 14px}
+  h2.art{font-size:clamp(29px,6.6vw,40px); line-height:1.13; letter-spacing:-.018em; font-weight:700;
+    color:var(--ink); margin:0 0 16px; text-wrap:balance}
+  h3{font-size:22px; line-height:1.3; font-weight:650; color:var(--ink); margin:38px 0 12px; letter-spacing:-.01em}
+  h4{font-family:Inter,sans-serif; font-size:13px; font-weight:700; letter-spacing:.02em;
+    color:var(--ink); margin:28px 0 8px}
+  .standfirst{font-size:20.5px; line-height:1.5; color:var(--ink); margin:0 0 30px; font-weight:400}
+  p{margin:0 0 19px}
+  p:last-child{margin-bottom:0}
+  a{color:var(--navy-2)}
+
+  .pull{
+    margin:30px 0; padding:4px 0 4px 20px; border-left:3px solid var(--gold);
+    font-size:21px; line-height:1.42; color:var(--ink); font-weight:500; font-style:italic;
+  }
+  .pull p{margin:0}
+
+  ul.q{list-style:none; margin:0 0 19px; padding:0}
+  ul.q li{position:relative; padding-left:19px; margin-bottom:9px}
+  ul.q li::before{content:""; position:absolute; left:0; top:12px; width:7px; height:7px;
+    background:var(--gold); border:1px solid var(--navy); border-radius:1px}
+  ul.q li:last-child{margin-bottom:0}
+
+  .note{background:var(--wash); border-radius:5px; padding:18px 20px; margin:26px 0;
+    font-size:17.5px; line-height:1.5}
+  .note p{margin:0}
+
+  /* ---------- figures ---------- */
+  figure{margin:34px 0; }
+  .fig{border:1px solid var(--line); border-radius:6px; overflow:hidden; background:var(--paper)}
+  .fig-h{background:var(--navy); color:#fff; padding:15px 18px}
+  .fig-h .l{font-family:Inter,sans-serif; font-size:9.5px; font-weight:800; letter-spacing:.17em;
+    text-transform:uppercase; color:var(--gold); margin:0 0 5px}
+  .fig-h .t{font-family:Inter,sans-serif; font-size:16px; font-weight:700; margin:0; letter-spacing:-.01em}
+  .fig-h .s{font-family:Inter,sans-serif; font-size:12.5px; color:#AFCDE8; margin:4px 0 0}
+  .steps{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--line)}
+  .steps.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (max-width:620px){ .steps,.steps.four{grid-template-columns:minmax(0,1fr)} }
+  .step{background:var(--paper); padding:17px 17px 19px; min-width:0}
+  .step .n{font-family:Inter,sans-serif; font-size:10.5px; font-weight:800; letter-spacing:.1em;
+    color:var(--navy-2); margin:0 0 7px}
+  .step .st{font-family:Inter,sans-serif; font-size:13.5px; font-weight:700; color:var(--ink);
+    margin:0 0 7px; line-height:1.25; letter-spacing:.01em; text-transform:uppercase}
+  .step .sd{font-family:Inter,sans-serif; font-size:13px; line-height:1.5; color:var(--body); margin:0}
+  .step .sd em{font-style:normal; color:var(--muted); display:block; margin-top:7px; font-size:12px}
+  .fig-f{background:var(--wash); border-top:1px solid var(--line); padding:13px 18px;
+    font-family:Inter,sans-serif; font-size:12.5px; color:var(--ink)}
+  .fig-f b{color:var(--navy-2)}
+  figcaption{font-family:Inter,sans-serif; font-size:11.5px; line-height:1.5; color:var(--muted);
+    margin-top:11px; padding-left:2px}
+
+  /* ---------- sources + next step ---------- */
+  .srcs{margin-top:36px; padding-top:22px; border-top:1px solid var(--line)}
+  .srcs h4{font-family:Inter,sans-serif; font-size:10.5px; font-weight:700; letter-spacing:.15em;
+    text-transform:uppercase; color:var(--muted); margin:0 0 13px}
+  .srcs ol{margin:0; padding-left:19px; font-family:Inter,sans-serif; font-size:13.5px; line-height:1.55}
+  .srcs li{margin-bottom:10px}
+  .srcs li:last-child{margin-bottom:0}
+  .srcs a{word-break:break-word}
+  .next{margin-top:24px; background:var(--navy); color:#fff; border-radius:6px; padding:18px 20px}
+  .next .l{font-family:Inter,sans-serif; font-size:9.5px; font-weight:800; letter-spacing:.17em;
+    text-transform:uppercase; color:var(--gold); margin:0 0 7px}
+  .next p{margin:0; font-size:17px; line-height:1.48; color:#DCEAF6}
+
+  /* ---------- founder / firm ---------- */
+  .lede-card{background:var(--wash); border-left:3px solid var(--gold); padding:22px 24px; border-radius:0 5px 5px 0}
+  .sig{font-family:Inter,sans-serif; font-size:13px; line-height:1.5; color:var(--ink); margin-top:22px}
+  .sig b{display:block; font-size:15px; font-weight:700; font-family:Newsreader,serif}
+  .sig span{color:var(--muted)}
+
+  .checklist{counter-reset:c; list-style:none; margin:0; padding:0}
+  .checklist li{counter-increment:c; position:relative; padding-left:44px; margin-bottom:26px}
+  .checklist li:last-child{margin-bottom:0}
+  .checklist li::before{content:counter(c); position:absolute; left:0; top:1px; width:29px; height:29px;
+    background:var(--navy); color:#fff; border-radius:5px; display:grid; place-items:center;
+    font-family:Inter,sans-serif; font-size:13px; font-weight:700}
+  .checklist h4{margin:0 0 7px; font-size:17px; font-family:Newsreader,serif; font-weight:650; color:var(--ink)}
+  .checklist p{margin:0; font-size:17.5px}
+
+  .test{border:1px solid var(--line); border-radius:6px; margin-top:28px; overflow:hidden}
+  .test div{display:grid; grid-template-columns:minmax(0,96px) minmax(0,1fr); gap:14px;
+    padding:12px 17px; border-bottom:1px solid var(--line-soft); font-family:Inter,sans-serif; font-size:14px}
+  .test div:last-child{border-bottom:0}
+  .test dt{font-weight:700; color:var(--navy-2); font-size:11px; letter-spacing:.11em; text-transform:uppercase; padding-top:3px}
+  .test dd{margin:0; color:var(--body)}
+
+  .caps{display:grid; grid-template-columns:repeat(auto-fit,minmax(248px,1fr)); gap:1px; background:var(--line);
+    border:1px solid var(--line); border-radius:6px; overflow:hidden; margin:26px 0}
+  .caps>div{background:var(--paper); padding:17px 18px; min-width:0}
+  .caps h4{margin:0 0 7px; font-family:Inter,sans-serif; font-size:12px; font-weight:700;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--navy-2)}
+  .caps p{margin:0; font-size:16px; line-height:1.5}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--navy); color:#BCD6EC; padding-block:46px 40px; margin-top:0}
+  footer .big{font-family:Newsreader,serif; font-size:clamp(28px,7vw,44px); line-height:1.08;
+    font-weight:700; color:#fff; letter-spacing:-.022em; margin:0 0 18px; text-wrap:balance}
+  footer .t{font-size:18px; color:#9FC2E0; margin:0 0 32px; max-width:36ch}
+  footer .links{display:flex; flex-wrap:wrap; gap:10px 28px; font-family:Inter,sans-serif;
+    font-size:14px; padding-top:24px; border-top:1px solid rgba(255,255,255,.17)}
+  footer a{color:#fff; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.35); padding-bottom:1px}
+  footer a:hover{border-bottom-color:var(--gold); color:var(--gold)}
+  footer .fine{font-family:Inter,sans-serif; font-size:12px; color:#7FA6C9; margin:26px 0 0; line-height:1.6}
+
+  .totop{font-family:Inter,sans-serif; font-size:12.5px; margin-top:30px}
+  .totop a{color:var(--navy-2); text-decoration:none; border-bottom:1px solid var(--line)}
+
+  @media print{
+    #bar{display:none} section{page-break-inside:auto}
+    body{font-size:11pt; background:#fff}
+    header.cover,footer,.next,.fig-h{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  }
+</style>
+
+<div id="bar">
+  <div class="wrap in">
+    <span class="mk"><a href="/" style="color:inherit;text-decoration:none">Cura Review</a></span>
+    <span class="iss">Series</span>
+  </div>
+  <div id="prog"></div>
+</div>
+
+<header class="cover">
+  <div class="bg" role="presentation"></div>
+  <div class="scrim" role="presentation"></div>
+  <div class="bleed coverin">
+    <div>
+      <div class="plate">
+        <p class="org">Cura Consulting Group</p>
+        <p class="wm">CURA <em>REVIEW</em></p>
+        <p class="tl">How institutions actually buy, build and govern technology.</p>
+      </div>
+      <p class="issline">Cura Review · A continuing series · Gloria Ward, Cura Consulting Group</p>
+      <h1>What <em>binds</em></h1>
+      <div class="rule"></div>
+      <p class="sub">The distance between a promise and an obligation.</p>
+      <p class="meta"><b>Two parts published</b><span class="dot">·</span>Built entirely from the public record.</p>
+    </div>
+  </div>
+</header>
+<div class="beatbar"><div class="bleed in"><span>Public Sector</span><span>Infrastructure</span><span>Governance</span><span>What Binds</span></div></div>
+
+<section id="about">
+  <p class="eyebrow">The series</p>
+  <h2 class="art">The distance between a promise and an obligation</h2>
+
+  <p class="standfirst">What Binds is a continuing series on what makes an institutional commitment enforceable, and what leaves it as an intention.</p>
+
+  <p>Every institution that signs something it did not draft is in the same position: a county accepting a development agreement, a hospital system accepting a payer agreement, an authority taking a federal award with conditions attached, an agency buying software on a vendor's paper. The question is never whether the promise was made. It is where it lives, whether the instrument holds, and what happens on the day it is broken.</p>
+
+  <p>The series works through that question using the public record — ordinances, dockets, filings, complaints — one case at a time.</p>
+</section>
+
+<section id="parts">
+  <p class="eyebrow">In this series</p>
+  <h2 class="art">Published</h2>
+
+  <div class="steps">
+    <div class="step">
+      <p class="n">01</p>
+      <p class="st"><a href="/what-binds/500-a-day/">$500 a Day</a></p>
+      <p class="sd">Georgia counties are getting real commitments from data center developers. Most of those commitments are not enforceable.<em>Nine terms that actually bind, and the test for each one.</em></p>
+    </div>
+    <div class="step">
+      <p class="n">02</p>
+      <p class="st"><a href="/what-binds/the-third-column/">The Third Column</a></p>
+      <p class="sd">What Effingham learned between the press release and the courthouse.<em>It is not enough for a commitment to be in the ordinance. The ordinance has to have been adopted correctly.</em></p>
+    </div>
+  </div>
+
+  <p class="back"><a href="/">← Back to Cura Review</a></p>
+</section>
+
+
+<section id="firm">
+  <p class="eyebrow">The Firm</p>
+  <h2 class="art">Cura Consulting Group</h2>
+  <p class="standfirst">Practical strategy. Disciplined execution. Clearer institutional decisions.</p>
+  <p>Cura Consulting Group is a healthcare strategy and advisory firm helping Community Health Centers, public health agencies, behavioral health organizations and community-based providers modernize operations, strengthen revenue and improve the systems behind care delivery.</p>
+  <p>We work where leadership priorities meet the reality of implementation: health information technology, revenue cycle, 340B, payer and credentialing workflows, clinic expansion and AI-enabled operational improvement. Our work begins with understanding what is happening, which risks matter and what can realistically change.</p>
+
+  <figure>
+    <div class="fig">
+      <div class="fig-h">
+        <p class="l">Our approach</p>
+        <p class="t">The Cura Advisory Method</p>
+      </div>
+      <div class="steps four">
+        <div class="step"><p class="n">01</p><p class="st">See</p><p class="sd">Map the processes, source systems, financial dependencies and operating evidence.</p></div>
+        <div class="step"><p class="n">02</p><p class="st">Decide</p><p class="sd">Prioritize the issues that matter to executive decisions, revenue and continuity of service.</p></div>
+        <div class="step"><p class="n">03</p><p class="st">Implement</p><p class="sd">Build accountable work plans with owners, milestones and measurable outcomes.</p></div>
+        <div class="step"><p class="n">04</p><p class="st">Monitor</p><p class="sd">Create the visibility required to detect exceptions before they become surprises.</p></div>
+      </div>
+    </div>
+  </figure>
+
+  <h3>Core advisory capabilities</h3>
+  <ul class="q">
+    <li>Health information technology modernization and workflow alignment</li>
+    <li>Revenue cycle strategy, revenue leakage and payer/credentialing readiness</li>
+    <li>340B optimization, governance and compliance readiness</li>
+    <li>Clinic launch, practice expansion and partnership strategy</li>
+    <li>AI-enabled workflow assessment, adoption and operational intelligence</li>
+  </ul>
+
+  <h3>Who we serve</h3>
+  <p>Our primary consulting focus includes FQHCs and Community Health Centers; FQHC look-alikes and emerging clinics; behavioral health and substance use programs; HIV/STI and sexual health programs; public health departments; and healthcare-adjacent nonprofits. Cura Review separately studies public-sector, payments and cyber-resilience decisions where public documentation reveals how institutional obligations are made and governed.</p>
+
+  <div class="caps">
+    <div>
+      <h4>Lighthouse Health</h4>
+      <p>An emerging Cura product focused on helping healthcare leaders use existing operational and revenue data to identify denial trends, payer risks, credentialing gaps, provider performance issues and other financial or workflow exceptions. It is intended to support executive visibility — not replace grant management, billing operations or professional compliance review.</p>
+    </div>
+    <div>
+      <h4>Gloria Ward, Founder</h4>
+      <p>A healthcare strategist, entrepreneur and executive advisor with more than 20 years of experience across healthcare, legal and financial services. Her work centers on helping leaders translate strategic intent into operational execution by aligning priorities, workflows, technology, revenue performance and organizational capacity — grounded in the realities of resource-constrained organizations.</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <p>Cura helps institutions make the decision. Lighthouse is being developed to help them keep seeing the signals afterward.</p>
+  </div>
+  <p class="totop"><a href="#bar">↑ Back to contents</a></p>
+</section>
+
+
+
+<footer>
+  <div class="wrap">
+    <p class="big">Better decisions begin with better evidence.</p>
+    <p class="t">How institutions actually buy, build and govern technology.</p>
+    <div class="links">
+      <a href="https://cura-consulting.com">cura-consulting.com</a>
+      <a href="https://cura-consulting.com/insights/">Cura Review archive</a>
+      <a href="https://lighthousehealthai.com">Lighthouse Health</a>
+    </div>
+    <p class="fine">Cura Review · What Binds · A publication of Cura Consulting Group.<br>
+    Editorial standard: cite the filing, the audit, the work plan or the governing instrument — not the coverage of it.</p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var p = document.getElementById('prog');
+    function upd(){
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+      p.style.width = Math.min(100, Math.max(0, pct)) + '%';
+    }
+    document.addEventListener('scroll', upd, {passive:true});
+    window.addEventListener('resize', upd);
+    upd();
+  })();
+</script>
