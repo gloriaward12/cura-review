@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Medicaid Check Before the Patient Arrives | Cura Review</title>
+<meta name="description" content="Who follows up when Medicaid coverage is unclear? Gloria Ward shares a two-day workflow for health centers and explains the 30-day notice period.">
+<meta name="author" content="Gloria Ward">
+<link rel="canonical" href="https://review.cura-consulting.com/medicaid/">
+<meta property="og:site_name" content="Cura Review">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Medicaid Check Before the Patient Arrives">
+<meta property="og:description" content="Who follows up when Medicaid coverage is unclear? Gloria Ward shares a two-day workflow for health centers and explains the 30-day notice period.">
+<meta property="og:url" content="https://review.cura-consulting.com/medicaid/">
+<meta property="og:image" content="https://review.cura-consulting.com/january-2027/gloria-ward.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="769">
+<meta property="og:image:height" content="1000">
+<meta property="og:image:alt" content="Gloria Ward, founder of Cura Consulting Group">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A Medicaid Check Before the Patient Arrives">
+<meta name="twitter:description" content="Who follows up when Medicaid coverage is unclear? Gloria Ward shares a two-day workflow for health centers and explains the 30-day notice period.">
+<meta name="twitter:image" content="https://review.cura-consulting.com/january-2027/gloria-ward.jpg">
+<meta name="twitter:image:alt" content="Gloria Ward, founder of Cura Consulting Group">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>
+  :root{
+    --navy:#002E5A; --navy-2:#01417F; --gold:#FDE428;
+    --ink:#0C1A28; --body:#33485C; --muted:#6B8098;
+    --paper:#FFFFFF; --wash:#EFF3F6; --line:#D6DFE7; --line-soft:#E7EDF2;
+    --maxw:694px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --navy:#9CC3EA; --navy-2:#7FAEDC; --gold:#FDE428;
+      --ink:#EAF1F8; --body:#AFC3D4; --muted:#7D94A9;
+      --paper:#0A1420; --wash:#111F2D; --line:#24384A; --line-soft:#1B2C3C;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --navy:#9CC3EA; --navy-2:#7FAEDC; --gold:#FDE428;
+    --ink:#EAF1F8; --body:#AFC3D4; --muted:#7D94A9;
+    --paper:#0A1420; --wash:#111F2D; --line:#24384A; --line-soft:#1B2C3C;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--paper); color:var(--body);
+    font-family:Newsreader,Georgia,"Times New Roman",serif;
+    font-size:19px; line-height:1.62; -webkit-font-smoothing:antialiased;
+    font-optical-sizing:auto;
+  }
+  .wrap{max-width:var(--maxw); margin:0 auto;
+    padding-left:max(20px,env(safe-area-inset-left,0px));
+    padding-right:max(20px,env(safe-area-inset-right,0px));}
+  .bleed{max-width:980px; margin:0 auto;
+    padding-left:max(20px,env(safe-area-inset-left,0px));
+    padding-right:max(20px,env(safe-area-inset-right,0px));}
+
+  /* ---------- sticky bar + progress ---------- */
+  #bar{
+    position:sticky; top:env(safe-area-inset-top,0px); z-index:40;
+    background:color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter:saturate(150%) blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px);
+    background:var(--paper); z-index:41}
+  #bar .in{display:flex; align-items:center; justify-content:space-between; gap:14px;
+    height:50px; font-family:Inter,sans-serif;}
+  #bar .mk{font-size:12px; font-weight:800; letter-spacing:.15em; text-transform:uppercase; color:var(--navy); white-space:nowrap}
+  #bar .iss{font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); white-space:nowrap}
+  #prog{position:absolute; left:0; bottom:-1px; height:2px; width:0; background:var(--gold)}
+
+  /* ---------- sections ---------- */
+  section{padding-block:46px}
+  section + section{border-top:1px solid var(--line-soft)}
+  .eyebrow{font-family:Inter,sans-serif; font-size:10.5px; font-weight:700; letter-spacing:.15em;
+    text-transform:uppercase; color:var(--navy-2); margin:0 0 14px}
+  h2.art{font-size:clamp(29px,6.6vw,40px); line-height:1.13; letter-spacing:-.018em; font-weight:700;
+    color:var(--ink); margin:0 0 16px; text-wrap:balance}
+  .subhead{font-size:25px; line-height:1.3; font-weight:650; color:var(--ink); margin:38px 0 12px; letter-spacing:-.01em}
+  h4{font-family:Inter,sans-serif; font-size:13px; font-weight:700; letter-spacing:.02em;
+    color:var(--ink); margin:28px 0 8px}
+  .standfirst{font-size:20.5px; line-height:1.5; color:var(--ink); margin:0 0 30px; font-weight:400}
+  p{margin:0 0 19px}
+  p:last-child{margin-bottom:0}
+  a{color:var(--navy-2)}
+
+  .pull{
+    margin:30px 0; padding:4px 0 4px 20px; border-left:3px solid var(--gold);
+    font-size:21px; line-height:1.42; color:var(--ink); font-weight:500; font-style:italic;
+  }
+  .pull p{margin:0}
+
+  ul.q{list-style:none; margin:0 0 19px; padding:0}
+  ul.q li{position:relative; padding-left:19px; margin-bottom:9px}
+  ul.q li::before{content:""; position:absolute; left:0; top:12px; width:7px; height:7px;
+    background:var(--gold); border:1px solid var(--navy); border-radius:1px}
+  ul.q li:last-child{margin-bottom:0}
+
+  .note{background:var(--wash); border-radius:5px; padding:18px 20px; margin:26px 0;
+    font-size:17.5px; line-height:1.5}
+  .note p{margin:0}
+
+  /* ---------- figures ---------- */
+  figure{margin:34px 0; }
+  .fig{border:1px solid var(--line); border-radius:6px; overflow:hidden; background:var(--paper)}
+  .fig-h{background:var(--navy); color:#fff; padding:15px 18px}
+  .fig-h .l{font-family:Inter,sans-serif; font-size:9.5px; font-weight:800; letter-spacing:.17em;
+    text-transform:uppercase; color:var(--gold); margin:0 0 5px}
+  .fig-h .t{font-family:Inter,sans-serif; font-size:16px; font-weight:700; margin:0; letter-spacing:-.01em}
+  .fig-h .s{font-family:Inter,sans-serif; font-size:12.5px; color:#AFCDE8; margin:4px 0 0}
+  .steps{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--line)}
+  .steps.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (max-width:620px){ .steps,.steps.four{grid-template-columns:minmax(0,1fr)} }
+  .step{background:var(--paper); padding:17px 17px 19px; min-width:0}
+  .step .n{font-family:Inter,sans-serif; font-size:10.5px; font-weight:800; letter-spacing:.1em;
+    color:var(--navy-2); margin:0 0 7px}
+  .step .st{font-family:Inter,sans-serif; font-size:13.5px; font-weight:700; color:var(--ink);
+    margin:0 0 7px; line-height:1.25; letter-spacing:.01em; text-transform:uppercase}
+  .step .sd{font-family:Inter,sans-serif; font-size:13px; line-height:1.5; color:var(--body); margin:0}
+  .step .sd em{font-style:normal; color:var(--muted); display:block; margin-top:7px; font-size:12px}
+  .fig-f{background:var(--wash); border-top:1px solid var(--line); padding:13px 18px;
+    font-family:Inter,sans-serif; font-size:12.5px; color:var(--ink)}
+  .fig-f b{color:var(--navy-2)}
+  figcaption{font-family:Inter,sans-serif; font-size:11.5px; line-height:1.5; color:var(--muted);
+    margin-top:11px; padding-left:2px}
+
+  /* ---------- sources + next step ---------- */
+  .srcs{margin-top:36px; padding-top:22px; border-top:1px solid var(--line)}
+  .srcs .references{font-family:Inter,sans-serif; font-size:10.5px; font-weight:700; letter-spacing:.15em;
+    text-transform:uppercase; color:var(--muted); margin:0 0 13px}
+  .srcs ol{margin:0; padding-left:19px; font-family:Inter,sans-serif; font-size:13.5px; line-height:1.55}
+  .srcs li{margin-bottom:10px}
+  .srcs li:last-child{margin-bottom:0}
+  .srcs a{word-break:break-word}
+  .next{margin-top:24px; background:var(--navy); color:#fff; border-radius:6px; padding:18px 20px}
+  .next .l{font-family:Inter,sans-serif; font-size:9.5px; font-weight:800; letter-spacing:.17em;
+    text-transform:uppercase; color:var(--gold); margin:0 0 7px}
+  .next p{margin:0; font-size:17px; line-height:1.48; color:#DCEAF6}
+
+  /* ---------- founder / firm ---------- */
+  .lede-card{background:var(--wash); border-left:3px solid var(--gold); padding:22px 24px; border-radius:0 5px 5px 0}
+  .sig{font-family:Inter,sans-serif; font-size:13px; line-height:1.5; color:var(--ink); margin-top:22px}
+  .sig b{display:block; font-size:15px; font-weight:700; font-family:Newsreader,serif}
+  .sig span{color:var(--muted)}
+
+  .checklist{counter-reset:c; list-style:none; margin:0; padding:0}
+  .checklist li{counter-increment:c; position:relative; padding-left:44px; margin-bottom:26px}
+  .checklist li:last-child{margin-bottom:0}
+  .checklist li::before{content:counter(c); position:absolute; left:0; top:1px; width:29px; height:29px;
+    background:var(--navy); color:#fff; border-radius:5px; display:grid; place-items:center;
+    font-family:Inter,sans-serif; font-size:13px; font-weight:700}
+  .checklist h4{margin:0 0 7px; font-size:17px; font-family:Newsreader,serif; font-weight:650; color:var(--ink)}
+  .checklist p{margin:0; font-size:17.5px}
+
+  .test{border:1px solid var(--line); border-radius:6px; margin-top:28px; overflow:hidden}
+  .test div{display:grid; grid-template-columns:minmax(0,96px) minmax(0,1fr); gap:14px;
+    padding:12px 17px; border-bottom:1px solid var(--line-soft); font-family:Inter,sans-serif; font-size:14px}
+  .test div:last-child{border-bottom:0}
+  .test dt{font-weight:700; color:var(--navy-2); font-size:11px; letter-spacing:.11em; text-transform:uppercase; padding-top:3px}
+  .test dd{margin:0; color:var(--body)}
+
+  .caps{display:grid; grid-template-columns:repeat(auto-fit,minmax(248px,1fr)); gap:1px; background:var(--line);
+    border:1px solid var(--line); border-radius:6px; overflow:hidden; margin:26px 0}
+  .caps>div{background:var(--paper); padding:17px 18px; min-width:0}
+  .caps h4{margin:0 0 7px; font-family:Inter,sans-serif; font-size:12px; font-weight:700;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--navy-2)}
+  .caps p{margin:0; font-size:16px; line-height:1.5}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--navy); color:#BCD6EC; padding-block:46px 40px; margin-top:0}
+  footer .big{font-family:Newsreader,serif; font-size:clamp(28px,7vw,44px); line-height:1.08;
+    font-weight:700; color:#fff; letter-spacing:-.022em; margin:0 0 18px; text-wrap:balance}
+  footer .t{font-size:18px; color:#9FC2E0; margin:0 0 32px; max-width:36ch}
+  footer .links{display:flex; flex-wrap:wrap; gap:10px 28px; font-family:Inter,sans-serif;
+    font-size:14px; padding-top:24px; border-top:1px solid rgba(255,255,255,.17)}
+  footer a{color:#fff; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.35); padding-bottom:1px}
+  footer a:hover{border-bottom-color:var(--gold); color:var(--gold)}
+  footer .fine{font-family:Inter,sans-serif; font-size:12px; color:#7FA6C9; margin:26px 0 0; line-height:1.6}
+
+  .totop{font-family:Inter,sans-serif; font-size:12.5px; margin-top:30px}
+  .totop a{color:var(--navy-2); text-decoration:none; border-bottom:1px solid var(--line)}
+
+  @media print{
+    #bar{display:none} section{page-break-inside:auto}
+    body{font-size:11pt; background:#fff}
+    header.cover,footer,.next,.fig-h{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  }
+  html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px)); -webkit-text-size-adjust:100%}
+  :root{--muted:#536b81}
+  @media(prefers-color-scheme:dark){ :root:not([data-theme="light"]){--muted:#a3b9cf} }
+  .fig-h,.next,.checklist li::before{background:#002e5a}
+  #bar a{text-decoration:none}
+  #bar a:hover,#bar a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+  .sig{display:flex;align-items:center;gap:16px;margin:22px 0 29px}
+  .sig img,.portrait{display:block;width:78px;height:78px;flex:none;object-fit:cover;object-position:50% 12%;border-radius:50%;border:1px solid var(--line)}
+  .sig b{font-size:20px;line-height:1.25;margin-bottom:3px}
+  .sig a{color:var(--navy);text-decoration:none}
+  .sig a:hover{text-decoration:underline}
+  .sig span{display:block;font-size:13px}
+  #founder .sig img{width:96px;height:96px}
+  .caps .portrait{width:88px;height:88px;margin-bottom:16px}
+  .issue-link{display:inline-block;margin:18px 0 0;font:600 14px/1.5 Inter,sans-serif;text-underline-offset:4px}
+  .step .sd{font-size:14px;line-height:1.52}
+  .step .st{font-size:16px}
+  .standfirst{margin-bottom:20px;text-wrap:pretty}
+  .story-title{font:700 clamp(36px,7.8vw,56px)/1.06 Newsreader,Georgia,serif;letter-spacing:-.035em;margin:0 0 19px;text-wrap:balance;color:var(--ink)}
+  .story-page #bar{background:#002e5a;color:white;border:0}
+  .story-page #bar .mk{font:700 21px/1 Georgia,serif;color:white;letter-spacing:-.02em}
+  .story-page #bar .mk em{color:#fde428;font-style:normal}
+  .story-page #bar .iss{color:#d9e6f3;letter-spacing:.08em}
+  .story-page #bar .in{height:60px}
+  .story-page .eyebrow{margin:0 0 20px}
+  .story-page .eyebrow:before{content:"";display:inline-block;vertical-align:middle;background:#fde428;width:26px;height:3px;margin-right:12px}
+  .story-page .sig{padding-bottom:20px;border-bottom:1px solid var(--line);margin:20px 0 25px}
+  .story-page .standfirst{color:var(--body);font-size:clamp(21px,3vw,24px);line-height:1.36}
+  .story-page footer{padding:32px 0}
+  .story-page .links{border:0;padding:0}
+  .story-page section{padding-block:clamp(30px,6vw,55px)}
+  .story-page h3{font-size:26px}
+  .story-page .srcs .references,.story-page .srcs ol{font-size:14px}
+  .story-page .srcs li{padding:3px 0}
+  .story-page .srcs a{text-underline-offset:3px}
+  .story-page .share{padding:20px 0 0;display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;font:600 14px/1.5 Inter,sans-serif}
+  .share button{cursor:pointer;border:0;background:#002e5a;color:white;padding:13px 20px;border-radius:5px;font:inherit;border-bottom:3px solid #fde428}
+  .share a{text-underline-offset:3px}
+  .share [role="status"]{font-weight:400}
+  @media(max-width:620px){
+    body{font-size:18px;line-height:1.54}
+    .step .sd{font-size:15px}
+    .step{padding:15px 17px}
+    .sig{gap:13px}
+    .sig img{width:68px;height:68px}
+    .sig span{font-size:12px}
+    #bar .in{gap:8px}
+    .story-page #bar .mk{font-size:18px}
+    .story-page #bar .iss{font-size:10px}
+    .story-page .eyebrow{font-size:10px;letter-spacing:.105em}
+    .story-page .eyebrow:before{width:17px;margin-right:8px}
+  }
+  @media(max-width:355px){#bar .iss{font-size:9px;letter-spacing:.04em}.story-page .eyebrow:before{display:none} #founder .sig img{height:72px;width:72px}}
+  @media print{.share,#bar,.totop,.issue-link{display:none!important} .sig,.fig,figure,.srcs{break-inside:avoid} body{font-size:11pt}}
+  .sig .headshot{flex:none;overflow:hidden;border-radius:50%;border:1px solid var(--line)}
+  .sig .headshot img{border:0;border-radius:0;transform:scale(1.45);transform-origin:35% 18%}
+  .share [role="status"]{overflow-wrap:anywhere;max-width:100%}
+</style>
+</head>
+<body class="story-page">
+<div id="bar">
+  <div class="wrap in">
+    <a class="mk" href="/">CURA <em>REVIEW</em></a>
+    <a class="iss" href="/january-2027/">January 2027 ↗</a>
+  </div>
+  <div id="prog"></div>
+</div>
+<main class="wrap">
+<section id="medicaid">
+  <p class="eyebrow">Healthcare &nbsp; / &nbsp; Field note &nbsp; / &nbsp; 2 min read</p>
+  <h1 class="story-title">A Medicaid Check Before the Patient Arrives</h1>
+  <p class="standfirst">It’s Monday. A patient on Wednesday’s schedule has a Medicaid coverage question. Who calls her today?</p>
+  <div class="sig"><div class="headshot"><img src="/january-2027/gloria-ward.jpg" width="769" height="1000" alt="Gloria Ward" decoding="async"></div>
+    <div><b><a href="https://cura-consulting.com/about/" rel="author">Gloria Ward</a></b><span>Founder &amp; Executive Advisor<br>Cura Consulting Group</span></div>
+  </div>
+  <p>Imagine a patient who brings a state notice to a Wednesday morning appointment. She wants to know whether she can still see her clinician. The front desk sees an inconclusive eligibility response. The waiting room is filling up.</p>
+  <p>Now move that eligibility check back to Monday. An enrollment specialist has time to call, ask about the letter and help the patient reach the right office. By Wednesday, the front desk can see what the team has already done and who will follow up.</p>
+
+  <h2 class="subhead">What changes in January</h2>
+  <p>Federal law generally requires states to implement Medicaid community engagement rules by January 1, 2027. Some states may start earlier. The rules apply to certain adults ages 19–64 in the Medicaid expansion group and some waiver programs. Exemptions include pregnancy, medical frailty and certain caregiving responsibilities.</p>
+  <p>One way to meet the requirement is to complete 80 hours a month of qualifying activities, such as work or community service. Other ways to qualify include attending school at least half time or meeting an earnings threshold. State agencies check compliance at application and renewal and may check more often.</p>
+  <p>If the state cannot verify compliance, it must send a notice and give the person <strong>30 calendar days</strong> to show they meet the requirement or that it does not apply. An unresolved case can lead to denial or loss of coverage. Check the state notice for the response deadline. A clinic’s eligibility check does not start that clock or establish why a record is unclear.</p>
+
+  <figure>
+    <div class="fig">
+      <div class="fig-h">
+        <p class="l">Cura operating recommendation</p>
+        <p class="t">Try this with one clinic’s schedule</p>
+        <p class="s">Start two business days ahead of visits.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><p class="n">01</p><p class="st">Check</p><p class="sd">Registration checks scheduled visits in the usual eligibility system. Flag unclear responses for review.</p></div>
+        <div class="step"><p class="n">02</p><p class="st">Assign</p><p class="sd">An enrollment specialist contacts the patient, checks for a notice and helps them reach the state agency.</p></div>
+        <div class="step"><p class="n">03</p><p class="st">Follow through</p><p class="sd">Record the next step and its owner. Preserve the appointment and explain available assistance under clinic policy.</p></div>
+      </div>
+    </div>
+    <figcaption>Two business days is a suggested clinic workflow. The deadline on each state notice still governs the patient’s response.</figcaption>
+  </figure>
+
+  <h2 class="subhead">What I’d ask for on Friday</h2>
+  <p>Of the visits we flagged, how many had a clear coverage answer before check-in? For example, if the team flagged 12 and resolved nine, that’s 75%. For the three still open, who is following up and did those patients receive care?</p>
+  <p>Keep a separate count of confirmed coverage losses and claim denials. Combining them with unresolved checks can overstate the financial risk and hide where patients need help.</p>
+  <div class="pull"><p>Where does your team first catch a coverage question today — before the visit, at check-in or after the claim comes back?</p></div>
+  <div class="srcs">
+    <h2 class="references">Sources and patient resources</h2>
+    <ol>
+      <li><a href="https://www.medicaid.gov/resources-for-states/working-families-tax-cut-legislation/community-engagement">Medicaid.gov · Federal timeline and state implementation guidance</a></li>
+      <li><a href="https://www.cms.gov/newsroom/fact-sheets/medicaid-community-engagement-requirement-certain-individuals-interim-final-rule-comment-period-cms">CMS · Who is affected, exemptions and the 30-day notice process</a></li>
+      <li><a href="https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip">Medicaid.gov · Find your state agency for coverage questions</a></li>
+    </ol>
+  </div>
+
+  <div class="share">
+    <button type="button" id="copy" hidden>Copy article link</button>
+    <a href="/january-2027/#contents">Read the full January issue →</a>
+    <span role="status" aria-live="polite"></span>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="/">Cura Review archive</a>
+      <a href="https://cura-consulting.com/about/">About Gloria Ward</a>
+      <a href="https://cura-consulting.com/">Cura Consulting Group</a>
+    </div>
+    <p class="fine">Cura Review · Issue 09 · January 2027</p>
+  </div>
+</footer>
+<script>
+  (function(){
+    var p = document.getElementById('prog');
+    function upd(){
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+      p.style.width = Math.min(100, Math.max(0, pct)) + '%';
+    }
+    document.addEventListener('scroll', upd, {passive:true});
+    window.addEventListener('resize', upd);
+    upd();
+  })();
+</script>
+<script>
+  const copy = document.getElementById('copy');
+  const url = document.querySelector('link[rel="canonical"]').href;
+  const statusLine = document.querySelector('.share [role="status"]');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(url); statusLine.textContent = 'Article link copied.'; }
+      catch { statusLine.textContent = url; }
+    });
+  }
+</script>
+</body>
+</html>
